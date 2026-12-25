@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>whistle-api · API 调试台</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span>whistle-api <small>API 调试台</small></div>
+    <div class="topbar-right">
+      <span id="proxy-badge" class="badge">代理：未配置</span>
+      <span id="health" class="badge badge-muted">连接中…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tabs" id="side-tabs">
+        <button class="tab active" data-tab="collections">集合</button>
+        <button class="tab" data-tab="rules">规则</button>
+        <button class="tab" data-tab="history">历史</button>
+      </div>
+      <div class="side-body" id="side-body"></div>
+    </aside>
+
+    <main class="main">
+      <section class="panel request-panel">
+        <div class="panel-title">请求</div>
+        <div class="request-bar">
+          <select id="method">
+            <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option>
+            <option>DELETE</option><option>HEAD</option><option>OPTIONS</option>
+          </select>
+          <input id="url" type="text" placeholder="https://example.com/api/users  （支持 http/https）" autocomplete="off">
+          <button id="send" class="btn btn-primary">发送</button>
+          <button id="save" class="btn">保存请求</button>
+        </div>
+        <div class="tabs sub-tabs" id="req-tabs">
+          <button class="tab active" data-req-tab="headers">Headers</button>
+          <button class="tab" data-req-tab="body">Body</button>
+        </div>
+        <textarea id="headers" class="editor" placeholder="Content-Type: application/json&#10;Authorization: Bearer token&#10;# 以 # 开头的行会被忽略"></textarea>
+        <textarea id="body" class="editor hidden" placeholder='{"key": "value"}'></textarea>
+        <div id="save-box" class="save-box hidden">
+          <input id="save-name" placeholder="请求名称">
+          <select id="save-collection"></select>
+          <button id="save-confirm" class="btn btn-primary">确认保存</button>
+          <button id="save-cancel" class="btn">取消</button>
+        </div>
+      </section>
+
+      <section class="panel response-panel">
+        <div class="panel-title">
+          响应
+          <span id="meta" class="meta"></span>
+          <button id="copy-response" class="btn btn-mini">复制</button>
+        </div>
+        <div class="tabs sub-tabs" id="res-tabs">
+          <button class="tab active" data-res-tab="body">Body</button>
+          <button class="tab" data-res-tab="headers">Headers</button>
+          <button class="tab" data-res-tab="rules">命中规则</button>
+        </div>
+        <pre id="response-body" class="response-view">尚未发送请求</pre>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
